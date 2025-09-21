@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cryptoCurtainAES.js | Test Suite</title>
+    <style>
+        :root {
+            --bg-color: #1e1e1e;
+            --text-color: #d4d4d4;
+            --pass-color: #4caf50;
+            --fail-color: #f44336;
+            --suite-color: #2196f3;
+            --border-color: #3a3a3a;
+            --card-bg: #252526;
+            --font-mono: 'SF Mono', 'Consolas', 'Menlo', monospace;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        h1 code {
+            font-family: var(--font-mono);
+            font-weight: normal;
+            background: var(--border-color);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 1.2rem;
+        }
+
+        #rerun-btn {
+            font-size: 0.9rem;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #rerun-btn:hover {
+            background-color: #3a3a3a;
+        }
+
+        #global-summary {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        #global-status {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        #summary-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .summary-item.pass {
+            color: var(--pass-color);
+        }
+
+        .summary-item.fail {
+            color: var(--fail-color);
+        }
+
+        #failure-report {
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        #failure-report h3 {
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        #failed-tests-container {
+            margin-top: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+
+        #results {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+
+        details {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background-color: var(--card-bg);
+            transition: background-color 0.2s;
+        }
+
+        details[open] {
+            background-color: #2a2a2b;
+        }
+
+        summary {
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--suite-color);
+            display: flex;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::before {
+            content: '▶';
+            font-size: 0.8rem;
+            margin-right: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        details[open] > summary::before {
+            transform: rotate(90deg);
+        }
+
+        .suite-summary {
+            font-size: 0.9rem;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-left: auto;
+        }
+
+        .suite-summary span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .icon {
+            width: 1.1em;
+            height: 1.1em;
+        }
+
+        .test-container {
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .test-case {
+            display: flex;
+            align-items: flex-start;
+            padding: 0.5rem 0.5rem 0.5rem 1rem;
+            border-top: 1px solid var(--border-color);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .test-id {
+            font-size: 0.8rem;
+            color: #888;
+            width: 3ch;
+            margin-right: 1rem;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-right: 1em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status.pass {
+            color: var(--pass-color);
+        }
+
+        .status.fail {
+            color: var(--fail-color);
+        }
+
+        .fail-reason {
+            color: var(--fail-color);
+            font-size: 0.85rem;
+            padding-left: calc(3ch + 1rem + 2em);
+            margin: -0.25rem 0 0.75rem 0;
+            white-space: pre-wrap;
+            background: rgba(244, 67, 54, 0.05);
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <h1><code>cryptoCurtainAES.js</code> Test Suite</h1>
+        <button id="rerun-btn">Rerun Tests</button>
+    </div>
+    <div id="global-summary">
+        <div id="global-status">Running tests...</div>
+        <div id="summary-stats">
+            <div id="summary-passed" class="summary-item pass"></div>
+            <div id="summary-failed" class="summary-item fail"></div>
+            <div id="summary-time" class="summary-item"></div>
+        </div>
+        <div id="failure-report">
+            <h3>Failure Report</h3>
+            <div id="failed-tests-container"></div>
+        </div>
+    </div>
+</header>
+
+<div id="results"></div>
+
+<script type="module" src="ccTestAES.js"></script>
+</body>
+</html>
