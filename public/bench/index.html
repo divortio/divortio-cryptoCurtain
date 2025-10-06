@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoCurtain | Benchmark Tool</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<main>
+    <header>
+        <h1><code>cryptoCurtain</code> Benchmark Tool</h1>
+        <p>A showcase, debugging tool, and benchmark for the CryptoCurtain library variants.</p>
+    </header>
+
+    <div id="error-panel" class="error-panel">
+        <div class="error-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"></path>
+            </svg>
+        </div>
+        <span id="error-message"></span>
+        <button id="error-dismiss-btn" title="Dismiss">&times;</button>
+    </div>
+
+    <section id="settings">
+        <h2>1. Configuration</h2>
+        <div class="grid">
+            <div class="control-group">
+                <label for="input-type">Input Data Type & Example</label>
+                <select id="input-type">
+                    <option value="json-object" selected>JSON Object</option>
+                    <option value="json-array">JSON Array</option>
+                    <option value="string">String</option>
+                    <option value="number">Number</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="samples">Number of Samples (Loops)</label>
+                <select id="samples">
+                    <option value="1000">1,000</option>
+                    <option value="10000" selected>10,000</option>
+                    <option value="50000">50,000</option>
+                    <option value="100000">100,000</option>
+                </select>
+            </div>
+            <div class="control-group grid-full">
+                <label for="input-data">Input Data (Editable)</label>
+                <textarea id="input-data"></textarea>
+            </div>
+            <div class="control-group">
+                <label for="input-key">Secret Key</label>
+                <input type="password" id="input-key" value="my-super-secret-key">
+            </div>
+            <div class="control-group">
+                <label for="input-seed">Salt (Seed)</label>
+                <input type="text" id="input-seed" value="a-static-salt-123">
+            </div>
+            <div class="control-group grid-full">
+                <label>Cipher Variants to Benchmark</label>
+                <div id="cipher-selection" class="cipher-selection">
+                    <label>
+                        <input type="checkbox" name="cipher" value="cryptoCurtainXOR" checked>
+                        <div>cryptoCurtainXOR <span class="cipher-desc">(Fastest, simple XOR obfuscation)</span></div>
+                    </label>
+                    <label>
+                        <input type="checkbox" name="cipher" value="cryptoCurtainSPECK" checked>
+                        <div>cryptoCurtainSPECK <span class="cipher-desc">(Robust stream cipher, balanced)</span></div>
+                    </label>
+                    <label>
+                        <input type="checkbox" name="cipher" value="cryptoCurtainChaCha20" checked>
+                        <div>cryptoCurtainChaCha20 <span class="cipher-desc">(High-performance stream cipher)</span></div>
+                    </label>
+                    <label>
+                        <input type="checkbox" name="cipher" value="cryptoCurtainAES" checked>
+                        <div>cryptoCurtainAES <span class="cipher-desc">(Maximum security, authenticated encryption)</span></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="controls">
+        <button id="start-stop-btn">Start Benchmark</button>
+    </section>
+
+    <section id="showcase-container" class="result-section" style="display: none;">
+        <h2>2. Showcase Output</h2>
+        <div id="showcase-grid" class="showcase-grid"></div>
+    </section>
+
+    <section id="results-container" class="result-section" style="display: none;">
+        <h2>3. Benchmark Results</h2>
+        <div id="progress-bar-container" style="display: none;">
+            <div class="progress-label">
+                <span>Running: <strong id="current-cipher-name"></strong></span>
+                <span id="progress-text">0 / 0</span>
+            </div>
+            <div id="progress-bar"><div id="progress-bar-inner"></div></div>
+        </div>
+        <table class="results-table">
+            <thead>
+            <tr>
+                <th>Variant</th>
+                <th>Avg. Time (ms)</th>
+                <th>Std. Deviation</th>
+                <th>Ops/sec</th>
+            </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+        </table>
+        <div id="chart-container" class="mermaid-chart" style="display: none;">
+            <!-- Chart will be rendered here by Mermaid.js -->
+        </div>
+    </section>
+</main>
+
+<!-- Mermaid.js for chart rendering -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<!-- Main application logic -->
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

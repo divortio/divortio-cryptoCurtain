@@ -1,0 +1,20 @@
+{
+  "name": "divortio-cryptoCurtain",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divortio/divortio-cryptoCurtain.git"
+  },
+  "homepage": "https://github.com/divortio/divortio-cryptoCurtain#readme",
+  "bugs": {
+    "url": "https://github.com/divortio/divortio-cryptoCurtain/issues"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250807.0",
+    "wrangler": "^4.32.00"
+  }
+}
